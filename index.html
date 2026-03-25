@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACTA CONFIDENCIAL — IA Agéntica Defensiva | Saludsa 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628; --blue: #1a3a6b; --accent: #00c4cc;
+    --gold: #f0b429; --green: #22c55e; --yellow: #f59e0b;
+    --red: #ef4444; --white: #ffffff; --gray: #94a3b8;
+    --card: rgba(255,255,255,0.04);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--navy); color: var(--white); }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.97); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(239,68,68,0.2);
+    padding: 0.9rem 2rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo { font-size: 0.95rem; font-weight: 800; color: var(--red); letter-spacing: 2px; }
+  .nav-conf {
+    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+    color: var(--red); padding: 4px 14px; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0a1628 0%, #1a0a0a 50%, #0a1628 100%);
+    padding: 4rem 2rem 3rem; text-align: center;
+    border-bottom: 1px solid rgba(239,68,68,0.15);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🔒 CONFIDENCIAL';
+    position: absolute; top: 20px; right: -60px;
+    background: var(--red); color: white;
+    padding: 8px 80px; font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 3px; transform: rotate(35deg);
+  }
+  .conf-badge {
+    display: inline-block; background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.4); color: var(--red);
+    padding: 5px 18px; border-radius: 30px; font-size: 0.72rem;
+    font-weight: 700; letter-spacing: 2px; margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem); margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #fff 0%, #00c4cc 60%, #f0b429 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { color: var(--gray); font-size: 0.95rem; max-width: 700px; margin: 0 auto 2rem; }
+  .hero-meta { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .meta-chip {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.8rem;
+  }
+  .meta-chip strong { color: var(--accent); display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+  .section { margin-bottom: 3rem; }
+  .section-title {
+    font-size: 1.1rem; font-weight: 800; color: var(--accent);
+    border-left: 3px solid var(--accent); padding-left: 1rem;
+    margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  .know-how-box {
+    background: linear-gradient(135deg, rgba(0,196,204,0.06), rgba(26,58,107,0.15));
+    border: 1px solid rgba(0,196,204,0.2); border-radius: 16px; padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .know-how-box h3 { font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; }
+  .know-how-box ul { list-style: none; }
+  .know-how-box ul li {
+    font-size: 0.85rem; color: var(--gray); padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .know-how-box ul li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+  .agent-card {
+    border-radius: 16px; padding: 1.75rem; margin-bottom: 1.25rem;
+    border: 2px solid transparent; position: relative;
+    overflow: hidden; transition: all 0.3s ease;
+  }
+  .agent-card:hover { transform: translateY(-3px); }
+  .agent-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .ag-verde { background: rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.25); }
+  .ag-verde::before { background: var(--green); }
+  .ag-amarillo { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.25); }
+  .ag-amarillo::before { background: var(--yellow); }
+  .ag-rojo { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.25); }
+  .ag-rojo::before { background: var(--red); }
+
+  .agent-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .agent-name { font-size: 1rem; font-weight: 800; }
+  .agent-role { font-size: 0.78rem; color: var(--gray); margin-top: 3px; }
+  .agent-priority {
+    padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+  }
+  .pr-verde { background: rgba(34,197,94,0.15); color: var(--green); }
+  .pr-amarillo { background: rgba(245,158,11,0.15); color: var(--yellow); }
+  .pr-rojo { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  .agent-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem; margin-bottom: 1rem; }
+  .am-item { text-align: center; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 0.6rem; }
+  .am-val { font-size: 1.3rem; font-weight: 800; }
+  .am-lbl { font-size: 0.62rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  .agent-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.7; margin-bottom: 0.75rem; }
+  .agent-pilot {
+    background: rgba(255,255,255,0.03); border-radius: 8px; padding: 0.75rem 1rem;
+    font-size: 0.78rem; display: flex; gap: 0.5rem; align-items: flex-start;
+  }
+  .agent-pilot strong { color: var(--accent); }
+
+  .pain-grid { display: grid; gap: 1rem; }
+  .pain-item {
+    border-left: 3px solid var(--red); background: rgba(239,68,68,0.05);
+    border-radius: 0 12px 12px 0; padding: 1.25rem;
+  }
+  .pain-item h4 { font-size: 0.9rem; font-weight: 700; color: var(--red); margin-bottom: 0.4rem; }
+  .pain-item p { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+  .pain-item .sol { margin-top: 0.5rem; font-size: 0.78rem; color: var(--green); font-weight: 600; }
+
+  .principios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .principio {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 1.25rem; text-align: center;
+  }
+  .principio .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .principio h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .principio p { font-size: 0.75rem; color: var(--gray); line-height: 1.5; }
+
+  .metodologia {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 1rem;
+  }
+  .metodo-paso {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 1.5rem; text-align: center;
+  }
+  .metodo-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #0097a7);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 800; margin: 0 auto 1rem; color: var(--navy);
+  }
+  .metodo-paso h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .metodo-paso p { font-size: 0.75rem; color: var(--gray); line-height: 1.5; }
+  .metodo-paso .conf { margin-top: 0.75rem; font-size: 0.8rem; color: var(--green); font-weight: 700; }
+
+  .nps-forecast {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 2rem; margin-top: 1rem;
+  }
+  .forecast-row {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .forecast-label { font-size: 0.8rem; color: var(--gray); width: 120px; flex-shrink: 0; }
+  .forecast-bar-wrap { flex: 1; height: 10px; background: rgba(255,255,255,0.06); border-radius: 5px; overflow: hidden; }
+  .forecast-bar { height: 100%; border-radius: 5px; }
+  .forecast-val { font-size: 0.85rem; font-weight: 700; width: 35px; text-align: right; }
+  .forecast-agent { font-size: 0.7rem; color: var(--gray); width: 120px; text-align: right; }
+
+  .acuerdos-list { display: grid; gap: 1rem; }
+  .acuerdo-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .ac-num {
+    background: var(--accent); color: var(--navy);
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800; flex-shrink: 0;
+  }
+  .ac-body h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .ac-body p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; }
+  .ac-body .ac-owner { margin-top: 0.5rem; font-size: 0.72rem; color: var(--accent); font-weight: 600; }
+
+  .roi-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+    gap: 1rem; margin-top: 1rem;
+  }
+  .roi-item {
+    background: linear-gradient(135deg, rgba(0,196,204,0.08), rgba(26,58,107,0.15));
+    border: 1px solid rgba(0,196,204,0.2); border-radius: 12px;
+    padding: 1.25rem; text-align: center;
+  }
+  .roi-val { font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .roi-lbl { font-size: 0.72rem; color: var(--gray); margin-top: 4px; }
+
+  .cta-box {
+    background: linear-gradient(135deg, #0d2144, #0a1628);
+    border: 1px solid rgba(0,196,204,0.2); border-radius: 20px;
+    padding: 3rem; text-align: center; margin-top: 3rem;
+  }
+  .cta-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: 1rem;
+  }
+  .cta-box p { color: var(--gray); margin-bottom: 2rem; }
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #00c4cc, #0097a7);
+    color: white; text-decoration: none;
+    padding: 0.9rem 2.5rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem;
+    box-shadow: 0 0 25px rgba(0,196,204,0.35);
+    transition: all 0.3s ease;
+  }
+  .cta-btn:hover { transform: scale(1.04); }
+
+  footer {
+    text-align: center; padding: 2rem; color: var(--gray);
+    font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  @media (max-width: 600px) {
+    .metodologia { grid-template-columns: 1fr; }
+    .agent-metrics { grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🔒 ACTA CONFIDENCIAL</div>
+  <div class="nav-conf">USO INTERNO · SALUDSA 2026</div>
+</nav>
+
+<div class="hero">
+  <div class="conf-badge">🔐 Documento Confidencial · Know-How Estratégico</div>
+  <h1>IA Agéntica Defensiva<br>para Saludsa</h1>
+  <p class="hero-sub">Estrategia completa de implementación de inteligencia agéntica como ventaja competitiva defensiva en medicina prepagada Ecuador</p>
+  <div class="hero-meta">
+    <div class="meta-chip"><strong>Fecha</strong>25 Marzo 2026</div>
+    <div class="meta-chip"><strong>Participantes</strong>Cristian Abad · Felipe Salgado · Nicolás</div>
+    <div class="meta-chip"><strong>Clasificación</strong>🔒 Confidencial</div>
+    <div class="meta-chip"><strong>NPS Objetivo</strong>6.5 → 9.0</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KNOW-HOW ESTRATÉGICO -->
+  <div class="section">
+    <div class="section-title">🧠 Know-How Estratégico — Contexto Clave</div>
+    <div class="know-how-box">
+      <h3>Lo que sabe Saludsa que la competencia no sabe aún</h3>
+      <ul>
+        <li>El NPS actual de 6.5 tiene 4 drivers identificados con precisión quirúrgica: reembolsos ($50 límite), retención reactiva, Vitality sin engagement, y macros manuales de negociación</li>
+        <li>Cristian Abad confirma: "Cada agente IA es un granito de arena que me da un punto de NPS. Trabajar en 4 agentes = llegar al 9"</li>
+        <li>La visión de la empresa es que 9 de cada 10 clientes recomienden — esto es el NPS 9.0 como meta corporativa explícita</li>
+        <li>SAMI (plataforma contact center) tiene llamadas post-reembolso que miden NPS 0-10, pero los datos están en hojas dispersas sin análisis sistémico</li>
+        <li>Existe un segmento de clientes buenos (perfil económico alto) que NO se enganchan con Vitality y pierden el descuento de renovación → churn evitable</li>
+        <li>El proceso de negociación de renovaciones actualmente depende de una sola persona con macros de Excel — dato no oportuno, cuello de botella crítico</li>
+        <li>La empresa tiene principios éticos no negociables: transparencia y ética son parámetros del agente, no opciones</li>
+        <li>Metodología de piloto confirmada: datos históricos 1-3 meses → 95% confianza estadística → producción real</li>
+        <li>Umbral de autonomía definido: hasta $50 el agente resuelve solo; por encima, escala al equipo humano</li>
+        <li>Lista blanca (whitelist) de clientes para ejecuciones autónomas — capa de control humano sobre decisiones IA</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRINCIPIOS DE DISEÑO -->
+  <div class="section">
+    <div class="section-title">⚖️ Principios de Diseño de los Agentes</div>
+    <div class="principios-grid">
+      <div class="principio">
+        <div class="icon">🔐</div>
+        <h4>Transparencia Total</h4>
+        <p>Cada decisión del agente es auditable. El cliente y el equipo pueden ver por qué se tomó cada acción.</p>
+      </div>
+      <div class="principio">
+        <div class="icon">⚖️</div>
+        <h4>Ética No Negociable</h4>
+        <p>Saludsa es una empresa transparente y ética. Los agentes heredan estos valores como parámetros de operación.</p>
+      </div>
+      <div class="principio">
+        <div class="icon">👤</div>
+        <h4>Humano en el Loop</h4>
+        <p>Decisiones de alto impacto siempre pasan por revisión humana. La IA asiste, no reemplaza el criterio humano.</p>
+      </div>
+      <div class="principio">
+        <div class="icon">📋</div>
+        <h4>Lista Blanca</h4>
+        <p>Sistema de whitelist para clientes elegibles a tratamiento autónomo. Control granular de permisos por segmento.</p>
+      </div>
+      <div class="principio">
+        <div class="icon">💰</div>
+        <h4>Umbral $50</h4>
+        <p>Resolución autónoma hasta $50. Por encima, escalada automática con contexto completo al equipo humano.</p>
+      </div>
+      <div class="principio">
+        <div class="icon">📊</div>
+        <h4>95% Confianza</h4>
+        <p>Ningún agente pasa a producción sin validación estadística sobre datos históricos reales de Saludsa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 AGENTES -->
+  <div class="section">
+    <div class="section-title">🤖 Los 8 Agentes IA — Arquitectura Completa</div>
+
+    <!-- ARIA -->
+    <div class="agent-card ag-verde">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">🤖 AGENTE 1: ARIA — Atención & Resolución Inteligente Autónoma</div>
+          <div class="agent-role">Automatización WhatsApp & Chat · Primera Línea · 24/7</div>
+        </div>
+        <span class="agent-priority pr-verde">🟢 PRIORIDAD 1</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--green)">70%</div><div class="am-lbl">Consultas automatizadas</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">+1.2</div><div class="am-lbl">Impacto NPS</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">3m</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">Resuelve autónomamente consultas de WhatsApp y chat: estado de reembolsos, cobertura, agendamiento, cambios de pago. Integración directa sobre SAMI como capa conversacional. Respeta umbral $50 para resoluciones autónomas; escala con contexto completo para montos mayores.</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> Dataset de 500 conversaciones históricas de SAMI → validar al 95% → producción en canal WhatsApp Business.</div>
+    </div>
+
+    <!-- RETAIN -->
+    <div class="agent-card ag-verde">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">🛡️ AGENTE 2: RETAIN — Retención Predictiva ante Incrementos</div>
+          <div class="agent-role">Churn Prevention · ML Predictivo · Outreach Proactivo Personalizado</div>
+        </div>
+        <span class="agent-priority pr-verde">🟢 PRIORIDAD 2</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--green)">85%</div><div class="am-lbl">Precisión predicción</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">+1.5</div><div class="am-lbl">Impacto NPS</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">4m</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">Analiza patrones de riesgo de churn: frecuencia de quejas, respuesta a incrementos previos, historial de pagos, segmento de riesgo. Activa 2 semanas antes del vencimiento con oferta personalizada por canal preferido. Convierte proceso reactivo en estrategia proactiva defensiva.</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> 3 meses de datos de renovaciones pasadas → identificar patrones de churn → backtesting → producción con segmento piloto.</div>
+    </div>
+
+    <!-- CLAIM -->
+    <div class="agent-card ag-verde">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">⚡ AGENTE 3: CLAIM — Scoring Inteligente de Reembolsos</div>
+          <div class="agent-role">Claims Scoring · Excepciones Personalizadas · Límite $50 Inteligente</div>
+        </div>
+        <span class="agent-priority pr-verde">🟢 PRIORIDAD 3</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--green)">80%</div><div class="am-lbl">Casos elegibles detectados</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">+0.9</div><div class="am-lbl">Impacto NPS</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">45d</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">Evalúa en tiempo real el perfil del cliente (antigüedad, valor contrato, historial reclamaciones, pagos) y determina si corresponde excepción al límite $50/día. La lista blanca define qué clientes pueden recibir tratamiento especial autónomo. Transforma una regla rígida en decisión inteligente y personalizada.</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> 1-3 meses de reclamos liquidados históricos → entrenar modelo de scoring → validar 95% confianza → activar en casos reales.</div>
+    </div>
+
+    <!-- NEXO (Negociación) -->
+    <div class="agent-card ag-verde">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">📊 AGENTE 4: NEXO — Negociación por Segmentos en Tiempo Real</div>
+          <div class="agent-role">Reemplaza Macros Excel · Estrategia Diferenciada · Datos Oportunos</div>
+        </div>
+        <span class="agent-priority pr-verde">🟢 PRIORIDAD 4</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--green)">100%</div><div class="am-lbl">Eliminación macros manuales</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">+0.7</div><div class="am-lbl">Impacto NPS</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--green)">60d</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">Reemplaza el proceso manual de macros de Excel para negociación de renovaciones. Con un clic, genera estrategia diferenciada por segmento: "clientes de más de un año con este perfil → estrategia X de renovación". Datos oportunos en tiempo real vs. proceso disperso y lento actual. Escala la capacidad analítica del equipo sin depender de una sola persona.</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> Dataset de renovaciones pasadas → identificar por qué ciertos clientes no renovaron → modelo predictivo de precio óptimo por segmento.</div>
+    </div>
+
+    <!-- PRESTO -->
+    <div class="agent-card ag-amarillo">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">⚙️ AGENTE 5: PRESTO — Procesamiento Express de Reembolsos</div>
+          <div class="agent-role">OCR + Validación Documental · 48h vs 7-15 días actuales</div>
+        </div>
+        <span class="agent-priority pr-amarillo">🟡 FASE 2</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">60%</div><div class="am-lbl">Reducción tiempo</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">+0.8</div><div class="am-lbl">Impacto NPS</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">5m</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">Automatiza validación documental de reembolsos con OCR + IA. Clasifica casos automáticamente, verifica cobertura contractual, notifica al cliente en tiempo real. Trabaja en coordinación con CLAIM para aplicar scoring antes de procesar.</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> Integración con sistema de reembolsos existente · Muestra de 200 casos históricos · Validación de clasificación automática.</div>
+    </div>
+
+    <!-- COACH -->
+    <div class="agent-card ag-amarillo">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">🎯 AGENTE 6: COACH — Asistente en Tiempo Real para Agentes SAMI</div>
+          <div class="agent-role">Agent Assist · Sugerencias Live · Análisis de Llamadas Automático</div>
+        </div>
+        <span class="agent-priority pr-amarillo">🟡 FASE 2</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">35%</div><div class="am-lbl">Reducción AHT</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">+0.6</div><div class="am-lbl">Impacto NPS</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">4m</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">STT en tiempo real sobre llamadas SAMI: detecta intención (retención, queja, reembolso, cancelación), sugiere respuesta óptima al agente, muestra cláusulas contractuales relevantes. Analiza 100% de llamadas vs. muestreo manual actual. Reemplaza el proceso de NPS post-llamada disperso en hojas por análisis sistemático automático.</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> 100-500 llamadas anonimizadas · Definir categorías de intención · Validar precisión STT en español ecuatoriano.</div>
+    </div>
+
+    <!-- VITALY -->
+    <div class="agent-card ag-amarillo">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">💚 AGENTE 7: VITALY — Reactivación y Engagement Vitality</div>
+          <div class="agent-role">Diagnóstico No-Engagement · Onboarding Personalizado · Retención por Descuento</div>
+        </div>
+        <span class="agent-priority pr-amarillo">🟡 FASE 2</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">45%</div><div class="am-lbl">Reactivación estimada</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">+0.5</div><div class="am-lbl">Impacto NPS</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--yellow)">3m</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">Resuelve el misterio del segmento de clientes buenos que NO se enganchan con Vitality. Analiza por qué no interactúan (interfaz difícil, falta de awareness, perfil de uso distinto) y genera estrategia de onboarding personalizada para cada cliente. Objetivo: que usen Vitality = descuento de renovación = retención automática.</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> Segmento de clientes +1 año sin actividad Vitality · Encuesta automatizada + análisis de comportamiento · Propuesta de re-engagement personalizada.</div>
+    </div>
+
+    <!-- ORACLE -->
+    <div class="agent-card ag-rojo">
+      <div class="agent-header">
+        <div>
+          <div class="agent-name">🧠 AGENTE 8: ORACLE — Orquestador Central + Forecast NPS</div>
+          <div class="agent-role">Multi-Agent Orchestration · NPS Predictivo Trimestral · Dashboard Ejecutivo</div>
+        </div>
+        <span class="agent-priority pr-rojo">🔴 FASE 3</span>
+      </div>
+      <div class="agent-metrics">
+        <div class="am-item"><div class="am-val" style="color:var(--red)">100%</div><div class="am-lbl">Cobertura ecosistema</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--red)">+0.5</div><div class="am-lbl">NPS multiplicador</div></div>
+        <div class="am-item"><div class="am-val" style="color:var(--red)">12m</div><div class="am-lbl">Deploy</div></div>
+      </div>
+      <p class="agent-desc">Orquesta todos los agentes anteriores con contexto unificado del cliente. Genera forecast trimestral de NPS con proyección en el tiempo (no snapshot anual). Usa mecanismos estadísticos para medir efectos de inflación sobre satisfacción. Provee a Cristian Abad un dashboard ejecutivo con "dónde estará el NPS en 3-6-12 meses si ejecutamos estos 4 agentes".</p>
+      <div class="agent-pilot"><strong>Piloto:</strong> Integración gradual de agentes 1-7 · Modelo predictivo NPS con datos históricos encuesta + llamadas · Dashboard ejecutivo tiempo real.</div>
+    </div>
+  </div>
+
+  <!-- METODOLOGÍA PILOTO -->
+  <div class="section">
+    <div class="section-title">🔬 Metodología de Piloto — Validada por Cristian Abad</div>
+    <div class="metodologia">
+      <div class="metodo-paso">
+        <div class="metodo-num">1</div>
+        <h4>Datos Históricos</h4>
+        <p>1-3 meses de casos pasados: reclamos liquidados, renovaciones, llamadas SAMI, comportamiento Vitality</p>
+        <div class="conf">Input del piloto</div>
+      </div>
+      <div class="metodo-paso">
+        <div class="metodo-num">2</div>
+        <h4>Entrenamiento & Validación</h4>
+        <p>Entrenar modelo sobre datos históricos. Backtesting contra resultados reales. Iterar hasta alcanzar umbral de confianza</p>
+        <div class="conf">Meta: 95% confianza estadística</div>
+      </div>
+      <div class="metodo-paso">
+        <div class="metodo-num">3</div>
+        <h4>Producción Controlada</h4>
+        <p>Deploy en casos reales con monitoreo intensivo. Lista blanca activa. Escalada automática para casos fuera del umbral</p>
+        <div class="conf">Producción real validada</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORECAST NPS -->
+  <div class="section">
+    <div class="section-title">📈 Forecast NPS — Del 6.5 al 9.0</div>
+    <div class="nps-forecast">
+      <p style="font-size:0.82rem;color:var(--gray);margin-bottom:1.5rem">Cada agente contribuye un "granito de arena" al NPS. Proyección acumulada trimestral:</p>
+      <div class="forecast-row">
+        <div class="forecast-label">Baseline actual</div>
+        <div class="forecast-bar-wrap"><div class="forecast-bar" style="width:65%;background:var(--red)"></div></div>
+        <div class="forecast-val" style="color:var(--red)">6.5</div>
+        <div class="forecast-agent">Estado inicial</div>
+      </div>
+      <div class="forecast-row">
+        <div class="forecast-label">+3 meses</div>
+        <div class="forecast-bar-wrap"><div class="forecast-bar" style="width:72%;background:var(--yellow)"></div></div>
+        <div class="forecast-val" style="color:var(--yellow)">7.2</div>
+        <div class="forecast-agent">ARIA + CLAIM</div>
+      </div>
+      <div class="forecast-row">
+        <div class="forecast-label">+6 meses</div>
+        <div class="forecast-bar-wrap"><div class="forecast-bar" style="width:79%;background:var(--yellow)"></div></div>
+        <div class="forecast-val" style="color:var(--yellow)">7.9</div>
+        <div class="forecast-agent">+ RETAIN + NEXO</div>
+      </div>
+      <div class="forecast-row">
+        <div class="forecast-label">+9 meses</div>
+        <div class="forecast-bar-wrap"><div class="forecast-bar" style="width:86%;background:var(--accent)"></div></div>
+        <div class="forecast-val" style="color:var(--accent)">8.6</div>
+        <div class="forecast-agent">+ PRESTO + COACH</div>
+      </div>
+      <div class="forecast-row">
+        <div class="forecast-label">+12 meses</div>
+        <div class="forecast-bar-wrap"><div class="forecast-bar" style="width:90%;background:var(--green)"></div></div>
+        <div class="forecast-val" style="color:var(--green)">9.0</div>
+        <div class="forecast-agent">+ VITALY + ORACLE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROI -->
+  <div class="section">
+    <div class="section-title">💰 Retorno de Inversión Proyectado</div>
+    <div class="roi-strip">
+      <div class="roi-item"><div class="roi-val">340%</div><div class="roi-lbl">ROI en 12 meses</div></div>
+      <div class="roi-item"><div class="roi-val">$2.8M</div><div class="roi-lbl">Ahorro operativo anual</div></div>
+      <div class="roi-item"><div class="roi-val">70%</div><div class="roi-lbl">Automatización contactos</div></div>
+      <div class="roi-item"><div class="roi-val">15%</div><div class="roi-lbl">Reducción churn</div></div>
+      <div class="roi-item"><div class="roi-val">95%</div><div class="roi-lbl">Confianza estadística piloto</div></div>
+    </div>
+  </div>
+
+  <!-- ACUERDOS -->
+  <div class="section">
+    <div class="section-title">✅ Acuerdos y Próximos Pasos</div>
+    <div class="acuerdos-list">
+      <div class="acuerdo-item">
+        <div class="ac-num">1</div>
+        <div class="ac-body">
+          <h4>Acceso arquitectura SAMI — 48 horas</h4>
+          <p>Cristian Abad coordina con IT la información técnica de SAMI (proveedor, API, estructura de datos) para evaluar integración.</p>
+          <div class="ac-owner">📌 Cristian Abad + IT Saludsa · Plazo: 48h</div>
+        </div>
+      </div>
+      <div class="acuerdo-item">
+        <div class="ac-num">2</div>
+        <div class="ac-body">
+          <h4>Dataset histórico para piloto — 72 horas</h4>
+          <p>Muestra de reclamos anonimizados (1-3 meses), llamadas SAMI (100-500), y datos de renovaciones pasadas para entrenamiento.</p>
+          <div class="ac-owner">📌 IT Saludsa · Plazo: 72h</div>
+        </div>
+      </div>
+      <div class="acuerdo-item">
+        <div class="ac-num">3</div>
+        <div class="ac-body">
+          <h4>Propuesta técnica-comercial detallada — 5 días</h4>
+          <p>Arquitectura de integración, modelo de datos, costos por agente, cronograma de piloto fase verde (ARIA + CLAIM + RETAIN).</p>
+          <div class="ac-owner">📌 Felipe Salgado · Plazo: 5 días hábiles</div>
+        </div>
+      </div>
+      <div class="acuerdo-item">
+        <div class="ac-num">4</div>
+        <div class="ac-body">
+          <h4>Demo en vivo ARIA en WhatsApp — 7 días</h4>
+          <p>Demostración de ARIA respondiendo consultas reales de clientes Saludsa. Cristian evalúa calidad y define casos de uso prioritarios.</p>
+          <div class="ac-owner">📌 Equipo IA · Plazo: 7 días</div>
+        </div>
+      </div>
+      <div class="acuerdo-item">
+        <div class="ac-num">5</div>
+        <div class="ac-body">
+          <h4>Reunión de seguimiento — 45 días</h4>
+          <p>Revisión de avances con métricas reales. Ajuste de prioridades. Decisión sobre fase 2 (agentes amarillos).</p>
+          <div class="ac-owner">📌 Felipe + Cristian · Plazo: 45 días</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h2>Propuesta Interactiva</h2>
+    <p>Versión pública con semáforo de agentes, dashboard NPS y ROI detallado disponible online</p>
+    <a href="https://rufoiot.github.io/propuesta-cristian-abad/" class="cta-btn">🚀 Ver Propuesta Completa</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>🔒 <strong>DOCUMENTO CONFIDENCIAL</strong> — Uso interno exclusivo Saludsa · 25 de marzo, 2026</p>
+  <p style="margin-top:0.5rem">Preparado por Felipe Salgado · IA Agéntica para Medicina Prepagada Ecuador</p>
+  <p style="margin-top:0.5rem">Distribución restringida: Cristian Abad · Felipe Salgado · Nicolás</p>
+</footer>
+
+</body>
+</html>
